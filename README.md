@@ -1,0 +1,5 @@
+# Ctf_machine
+Da
+room name ??
+usr name ?? 
+pssd ??
