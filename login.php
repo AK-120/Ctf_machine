@@ -1,6 +1,7 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
 // Database configuration - CHANGE THESE TO YOUR SETTINGS
 $host = 'localhost';
 $dbname = 'maatipidi_vm';
@@ -17,6 +18,11 @@ $hardcoded_users = [
     'admin' => 'admin123',
     'user' => 'user123'
 ];
+=======
+// Simple hardcoded credentials - CHANGE THESE FOR PRODUCTION
+$valid_username = 'admin';
+$valid_password = 'admin123';
+>>>>>>> 525fbf2 (Updated commit)
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
@@ -28,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
+<<<<<<< HEAD
     // METHOD 1: DATABASE AUTHENTICATION
     if ($use_database) {
         try {
@@ -91,6 +98,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit();
 
 } else {
+=======
+    // Check credentials
+    if ($username === $valid_username && $password === $valid_password) {
+        // Login successful - create session
+        $_SESSION['user_logged_in'] = true;
+        $_SESSION['username'] = $username;
+        $_SESSION['login_time'] = time();
+        
+        // Redirect to dashboard
+        header('Location: dashboard.html');
+        exit();
+    } else {
+        // Invalid credentials
+        header('Location: login.html?error=invalid');
+        exit();
+    }
+
+} else {
+    // Not a POST request, redirect to login
+>>>>>>> 525fbf2 (Updated commit)
     header('Location: login.html');
     exit();
 }
